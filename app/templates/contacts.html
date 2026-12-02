@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}
+ARQ - Связаться с нами
+{% endblock %}
+
+{% block content %}
+<!-- ============================================================
+     ЗАГОЛОВОК СТРАНИЦЫ
+     ============================================================ -->
+<section class="pt-8 pb-12 bg-gradient-to-br from-blue-50 to-gray-100">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+            Свяжитесь с нами
+        </h1>
+        <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+            Обсудим ваш проект, ответим на вопросы или просто познакомимся
+        </p>
+    </div>
+</section>
+
+<!-- ============================================================
+     ОСНОВНОЙ КОНТЕНТ: КАРТОЧКИ С КОНТАКТАМИ
+     ============================================================ -->
+<section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- ========== КАРТОЧКА 1: EMAIL ========== -->
+            <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 text-center hover:shadow-md transition">
+                <!-- Иконка конверта -->
+                <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-envelope text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Email</h3>
+                <!-- Ссылка mailto: откроет почтовый клиент пользователя -->
+                <a href="mailto:arqprofi@gmail.com" class="text-blue-600 hover:underline text-lg">
+                    arqprofi@gmail.com
+                </a>
+                <p class="text-sm text-gray-500 mt-2">Отвечаем в течение рабочего дня</p>
+            </div>
+
+            <!-- ========== КАРТОЧКА 2: ТЕЛЕФОН ========== -->
+            <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 text-center hover:shadow-md transition">
+                <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-phone-alt text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Телефон</h3>
+                <!-- Ссылка tel: позволяет позвонить с мобильного -->
+                <a href="tel:+994509993668" class="text-blue-600 hover:underline text-lg">
+                    +994 50 999 36 68
+                </a>
+                <p class="text-sm text-gray-500 mt-2">Пн–Пт, 10:00–19:00 (GMT+4)</p>
+            </div>
+
+            <!-- ========== КАРТОЧКА 3: АДРЕС ========== -->
+            <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 text-center hover:shadow-md transition">
+                <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-map-marker-alt text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Адрес</h3>
+                <p class="text-gray-700 text-lg">
+                    Баку, Наримановский район,<br>
+                    ул. Алиашраф Ализадe, 120, кв. 1
+                </p>
+                <p class="text-sm text-gray-500 mt-2">ARQ Professional MMC</p>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             СОЦИАЛЬНЫЕ СЕТИ И МЕССЕНДЖЕРЫ
+             ВАЖНО: ссылки-заглушки (href="#"). Замените их на реальные,
+             когда создадите профили. Просто поменяйте значение href.
+             ============================================================ -->
+        <div class="mt-12 text-center">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">
+                Мы в соцсетях и мессенджерах
+            </h3>
+            <div class="flex justify-center space-x-6 text-4xl">
+                <!-- Ссылка на Telegram: замените href="#" на https://t.me/ваш_профиль -->
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                   class="text-blue-500 hover:text-blue-700 transition transform hover:scale-110"
+                   aria-label="Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+
+                <!-- Ссылка на GitHub: замените href="#" на https://github.com/ваш_профиль -->
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                   class="text-gray-700 hover:text-gray-900 transition transform hover:scale-110"
+                   aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+
+                <!-- Ссылка на LinkedIn: замените href="#" на https://www.linkedin.com/in/ваш_профиль -->
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                   class="text-blue-700 hover:text-blue-900 transition transform hover:scale-110"
+                   aria-label="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+            <p class="text-sm text-gray-500 mt-4">
+                <!-- Комментарий для вас: после создания профилей удалите этот текст и вставьте реальные ссылки выше -->
+                Ссылки на профили будут добавлены позже.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
