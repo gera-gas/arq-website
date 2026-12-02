@@ -44,7 +44,7 @@ async def vacancies_page(request: Request):
     """
     return templates.TemplateResponse(
         request=request,
-        name="vacancies.html",  # Создадим позже
+        name="vacancies.html",
         context={
             "active_page": "vacancies",
             "title": "ARQ - Вакансии",
@@ -56,9 +56,20 @@ async def vacancies_page(request: Request):
 async def directions_page(request: Request):
         return templates.TemplateResponse(
             request=request,
-            name="directions.html",  # Создадим позже
+            name="directions.html",
             context={
                 "active_page": "directions",
                 "title": "ARQ - Направления",
+            }
+        )
+
+@router.get("/contacts")
+async def contacts_page(request: Request):
+        return templates.TemplateResponse(
+            request=request,
+            name="contacts.html",
+            context={
+                "active_page": "contacts",
+                "title": "ARQ - Контакты",
             }
         )
