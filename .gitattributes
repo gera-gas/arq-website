@@ -1,20 +1,43 @@
-# По умолчанию определять текстовые файлы автоматически и хранить в LF
+# 1. Единый стандарт окончаний строк (защита от проблем между Windows и Ubuntu)
 * text=auto eol=lf
 
-# Скрипты для Linux/macOS (строго LF, иначе bash выдаст ошибку \r)
+# Скрипты запуска (строго LF для Linux, CRLF для Windows)
 *.sh text eol=lf
-
-# Скрипты для Windows (строго CRLF, иначе cmd/bat могут работать некорректно)
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
 
-# Бинарные файлы (не трогать никогда)
+# 2. Умный git diff для Python+FastAPI+... (показывает имена функций/классов в изменениях)
+*.py diff=python
+*.html diff=html
+*.css diff=css
+
+# 3. Лок-файл uv (считаем сгенерированным, чтобы не засорять diff в PR)
+uv.lock text eol=lf linguist-generated=true -diff
+
+# 4. Статика и фронтенд (чтобы минифицированный CSS/JS не перекашивал статистику языков на GitHub)
+*.min.css linguist-generated=true -diff
+*.min.js linguist-generated=true -diff
+app/static/vendor/* linguist-vendored
+
+# 5. Бинарные файлы (запрещаем Git менять в них переносы строк)
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
 *.sqlite3 binary
 *.db binary
 
-# Как применить:
+# 6. Исключение служебных файлов при скачивании ZIP-архива с GitHub
+.gitignore export-ignore
+.gitattributes export-ignore
+tests/ export-ignore
+
+# Как применить перенос строк:
 # git add --renormalize .
 # git commit -m "Normalize line endings"
